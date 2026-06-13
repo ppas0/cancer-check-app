@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OnkoCheck – Krebs-Früherkennung & Informationssystem</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Prototyp · keine Diagnose</p>
+      <h1>OnkoCheck</h1>
+      <p class="subtitle">Symptome regelmäßig erfassen, Risikosignale erkennen und passende medizinische Schritte vorbereiten.</p>
+    </div>
+    <div class="emergency">
+      <strong>Sofort abklären:</strong><br>
+      Blut im Stuhl/Urin/Auswurf, starke Atemnot, neurologische Ausfälle, tastbarer schnell wachsender Knoten, unerklärlicher Gewichtsverlust mit Fieber/Nachtschweiß.
+    </div>
+  </header>
+
+  <main>
+    <section class="card warning">
+      <h2>Wichtiger Hinweis</h2>
+      <p>Diese App ersetzt keine ärztliche Untersuchung. Krebs kann nicht allein anhand von Symptomen sicher erkannt werden. Eine Diagnose erfordert je nach Situation Laborwerte, Bildgebung, Endoskopie, Gewebeprobe und molekulare Tests.</p>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>1. Persönliche Angaben</h2>
+        <label>Alter <input id="age" type="number" min="1" max="120" value="55"></label>
+        <label>Geschlecht
+          <select id="sex">
+            <option value="all">Keine Angabe / divers</option>
+            <option value="female">weiblich</option>
+            <option value="male">männlich</option>
+          </select>
+        </label>
+        <label>Rauchen
+          <select id="smoking">
+            <option value="0">nie</option>
+            <option value="1">früher</option>
+            <option value="2">aktuell</option>
+          </select>
+        </label>
+        <label>Familiäre Krebserkrankungen
+          <select id="family">
+            <option value="0">nein / unbekannt</option>
+            <option value="1">ja</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>2. Symptome</h2>
+        <div id="symptomList" class="checks"></div>
+      </div>
+    </section>
+
+    <section class="card actionbar">
+      <button id="evaluate">Risiko einschätzen</button>
+      <button id="save">Verlauf lokal speichern</button>
+      <button id="reset" class="secondary">Zurücksetzen</button>
+    </section>
+
+    <section id="result" class="card result hidden"></section>
+
+    <section class="card">
+      <h2>Krebsarten: typische Warnsignale und ärztliche Abklärung</h2>
+      <div id="cancerCards" class="grid three"></div>
+    </section>
+
+    <section class="card">
+      <h2>Behandlungsarten</h2>
+      <div class="grid three" id="therapyCards"></div>
+    </section>
+
+    <section class="card">
+      <h2>Medikamentenbeispiele</h2>
+      <p class="muted">Nur Informationsbeispiele. Auswahl und Dosierung dürfen ausschließlich durch Onkologie/Facharzt erfolgen und hängen von Krebsart, Stadium, Biomarkern, Organfunktion, Vortherapien und Nebenwirkungen ab.</p>
+      <div id="drugTable"></div>
+    </section>
+
+    <section class="card">
+      <h2>Gespeicherter Verlauf</h2>
+      <div id="history"></div>
+    </section>
+
+    <section class="card sources">
+      <h2>Quellen</h2>
+      <ul>
+        <li><a href="https://www.cancer.gov/about-cancer/treatment/types" target="_blank">National Cancer Institute: Types of Cancer Treatment</a></li>
+        <li><a href="https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies" target="_blank">National Cancer Institute: Targeted Therapy</a></li>
+        <li><a href="https://www.esmo.org/guidelines" target="_blank">ESMO Clinical Practice Guidelines</a></li>
+        <li><a href="https://www.esmo.org/for-patients/patient-guides/patient-guides-by-language/cancer-patient-guides-in-english" target="_blank">ESMO Patient Guides</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>OnkoCheck Prototyp · Version 0.1 · Medizinische Inhalte regelmäßig prüfen lassen.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
