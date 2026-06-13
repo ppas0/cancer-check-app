@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OnkoCheck – Krebs-Früherkennung & Medikamenteninformation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <nav class="topbar metal-panel" aria-label="Navigation">
+    <a class="brand" href="#top">OnkoCheck</a>
+    <div class="langbar" aria-label="Language selection">
+      <button class="flag active" data-lang="de" title="Deutsch">🇩🇪 <span>DE</span></button>
+      <button class="flag" data-lang="en" title="English">🇬🇧 <span>EN</span></button>
+      <button class="flag" data-lang="it" title="Italiano">🇮🇹 <span>IT</span></button>
+      <button class="flag" data-lang="fr" title="Français">🇫🇷 <span>FR</span></button>
+      <button class="flag" data-lang="es" title="Español">🇪🇸 <span>ES</span></button>
+    </div>
+  </nav>
+
+  <header id="top" class="hero metal-panel">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Prototyp · keine Diagnose</p>
+      <h1>OnkoCheck</h1>
+      <p class="subtitle" data-i18n="subtitle">Symptome erfassen, Risikosignale erkennen und bekannte Medikamente als Gesprächsgrundlage mit der Onkologie anzeigen.</p>
+      <div class="hero-actions">
+        <a href="#check" class="button-link" data-i18n="startCheck">Check starten</a>
+        <a href="#medications" class="button-link ghost" data-i18n="showMeds">Medikamente ansehen</a>
+      </div>
+    </div>
+    <div class="emergency">
+      <strong data-i18n="urgentTitle">Sofort abklären:</strong><br>
+      <span data-i18n="urgentText">Blut im Stuhl/Urin/Auswurf, starke Atemnot, neurologische Ausfälle, schnell wachsender Knoten, unerklärlicher Gewichtsverlust mit Fieber oder Nachtschweiß.</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card warning">
+      <h2 data-i18n="importantTitle">Wichtiger Hinweis</h2>
+      <p data-i18n="importantText">Diese App ersetzt keine ärztliche Untersuchung. Sie zeigt Warnsignale und bekannte Medikamente, die bei bestimmten Krebsarten und Biomarkern eingesetzt werden. Ob ein Medikament geeignet ist, entscheidet die Onkologie nach Diagnostik.</p>
+    </section>
+
+    <section id="check" class="grid two">
+      <div class="card">
+        <h2 data-i18n="personalTitle">1. Persönliche Angaben</h2>
+        <label><span data-i18n="age">Alter</span><input id="age" type="number" min="1" max="120" value="55"></label>
+        <label><span data-i18n="sex">Geschlecht</span>
+          <select id="sex"></select>
+        </label>
+        <label><span data-i18n="smoking">Rauchen</span>
+          <select id="smoking"></select>
+        </label>
+        <label><span data-i18n="family">Familiäre Krebserkrankungen</span>
+          <select id="family"></select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="symptomsTitle">2. Symptome</h2>
+        <div id="symptomList" class="checks"></div>
+      </div>
+    </section>
+
+    <section class="card actionbar">
+      <button id="evaluate" type="button" data-i18n="evaluate">Risiko einschätzen</button>
+      <button id="save" type="button" data-i18n="save">Verlauf lokal speichern</button>
+      <button id="reset" type="button" class="secondary" data-i18n="reset">Zurücksetzen</button>
+    </section>
+
+    <section id="result" class="card result hidden"></section>
+
+    <section id="medications" class="card">
+      <h2 data-i18n="medsTitle">Bekannte Medikamente nach Krebsart</h2>
+      <p class="muted" data-i18n="medsIntro">Die folgenden Medikamente sind Beispiele bekannter, zugelassener Krebsmedikamente.</p>
+      <div id="medicationCards" class="med-grid"></div>
+    </section>
+
+    <section id="wissen" class="card">
+      <h2 data-i18n="cancerTitle">Krebsarten: typische Warnsignale und ärztliche Abklärung</h2>
+      <div id="cancerCards" class="grid three"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="accessTitle">Wie Patienten Zugang erhalten</h2>
+      <div id="accessCards" class="grid three"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="historyTitle">Gespeicherter Verlauf</h2>
+      <div id="history"></div>
+    </section>
+
+    <section class="card sources">
+      <h2 data-i18n="sourcesTitle">Quellen</h2>
+      <ul>
+        <li><a href="https://www.cancer.gov/about-cancer/treatment/drugs/cancer-drugs" target="_blank" rel="noopener">National Cancer Institute: A–Z Cancer Drugs</a></li>
+        <li><a href="https://www.ema.europa.eu/en/medicines" target="_blank" rel="noopener">European Medicines Agency: Medicines</a></li>
+        <li><a href="https://www.esmo.org/for-patients/patient-guides" target="_blank" rel="noopener">ESMO Patient Guides</a></li>
+        <li><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><span data-i18n="footer">OnkoCheck Prototyp · Medizinische Inhalte regelmäßig ärztlich prüfen lassen.</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
